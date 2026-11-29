@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"testing"
 )
 
@@ -41,10 +40,58 @@ func intersection(a, b []int) []int {
 	return res
 }
 
-func TestEasy(t *testing.T) {
-	a := []int{1, 2, 2, 3}
-	b := []int{2, 3, 3, 4}
+type MyQueue struct {
+	inStack  []int
+	outStack []int
+}
 
-	res := intersection(a, b)
-	fmt.Println(res)
+func NewMyQueue() *MyQueue {
+	return &MyQueue{
+		inStack:  make([]int, 0),
+		outStack: make([]int, 0),
+	}
+}
+
+func (q *MyQueue) Push(x int) {
+	q.inStack = append(q.inStack, x)
+}
+func (q *MyQueue) Pop() int {
+	if q.Empty() {
+		return 0
+	}
+
+	q.shiftStacks()
+
+	out := q.outStack[len(q.outStack)-1]
+	q.outStack = q.outStack[:len(q.outStack)-1]
+	return out
+}
+func (q *MyQueue) Peek() int {
+	if q.Empty() {
+		return 0
+	}
+
+	q.shiftStacks()
+
+	return q.outStack[len(q.outStack)-1]
+}
+func (q *MyQueue) Empty() bool {
+	return len(q.inStack) == 0 && len(q.outStack) == 0
+}
+
+func (q *MyQueue) shiftStacks() {
+	if len(q.outStack) != 0 || len(q.inStack) == 0 {
+		return
+	}
+	for len(q.inStack) != 0 {
+		move := q.inStack[len(q.inStack)-1]
+		q.inStack = q.inStack[:len(q.inStack)-1]
+		q.outStack = append(q.outStack, move)
+	}
+}
+
+// instack 10 20 30
+// outstack 30 20 10
+func TestEasy(t *testing.T) {
+
 }
