@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"testing"
 )
 
@@ -90,8 +91,29 @@ func (q *MyQueue) shiftStacks() {
 	}
 }
 
-// instack 10 20 30
-// outstack 30 20 10
-func TestEasy(t *testing.T) {
+func IntSqrt(x int) int {
+	if x < 2 {
+		return x
+	}
+	left := 1
+	right := x
+	ans := 0
 
+	for left <= right {
+		mid := left + (right-left)/2
+		if mid == x/mid {
+			return mid
+		} else if mid > x/mid {
+			right = mid - 1
+		} else {
+			ans = mid
+			left = mid + 1
+		}
+	}
+
+	return ans
+}
+
+func TestEasy(t *testing.T) {
+	fmt.Println(IntSqrt(8))
 }
