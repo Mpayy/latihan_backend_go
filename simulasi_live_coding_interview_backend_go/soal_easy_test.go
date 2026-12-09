@@ -485,6 +485,37 @@ func FirstRepeated(nums []int) (int, bool) {
 	return 0, false
 }
 
+// func FirstUnique(nums []int) (int, bool) {
+// 	for _, num1 := range nums {
+// 		var count int
+// 		for _, num2 := range nums {
+// 			if num1 == num2 {
+// 				count++
+// 			}
+// 		}
+
+// 		if count == 1 {
+// 			return num1, true
+// 		}
+// 	}
+
+//		return 0, false
+//	}
+func FirstUnique(nums []int) (int, bool) {
+	unique := make(map[int]int, len(nums))
+	for _, num := range nums {
+		unique[num]++
+	}
+
+	for _, num := range nums {
+		if count := unique[num]; count == 1 {
+			return num, true
+		}
+	}
+
+	return 0, false
+}
+
 func TestEasy(t *testing.T) {
-	fmt.Println(FirstRepeated([]int{1, 0, 2, 1, 0}))
+	fmt.Println(FirstUnique([]int{1, 2, 2, 1}))
 }
